@@ -1,0 +1,62 @@
+<div class="scene">
+  <!-- Animated background orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="profile-card">
+    <!-- Avatar -->
+    <div class="avatar-ring">
+      <span class="avatar-initials">RZ</span>
+    </div>
+
+    <!-- Name & Title -->
+    <h1 class="name">{{ profile.name }}</h1>
+    <p class="company">{{ profile.company }}</p>
+    <p class="tagline">{{ profile.tagline }}</p>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-value">{{ profile.connections }}</span>
+        <span class="stat-label">Connections</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value">{{ profile.followers }}</span>
+        <span class="stat-label">Followers</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value">📍</span>
+        <span class="stat-label">{{ profile.location }}</span>
+      </div>
+    </div>
+
+    <!-- Expertise -->
+    <h2 class="section-title">Areas of Expertise</h2>
+    <div class="expertise-list">
+      <div class="expertise-item" *ngFor="let exp of profile.expertise; let j = index"
+           [style.animation-delay]="(0.3 + j * 0.12) + 's'">
+        <span class="expertise-icon">{{ exp.icon }}</span>
+        <div class="expertise-text">
+          <span class="expertise-area">{{ exp.area }}</span>
+          <span class="expertise-detail">{{ exp.detail }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Highlights -->
+    <h2 class="section-title">Highlights</h2>
+    <ul class="highlights">
+      <li *ngFor="let h of profile.highlights">{{ h }}</li>
+    </ul>
+
+    <!-- Actions -->
+    <div class="actions">
+      <a class="btn btn-primary" [href]="profile.linkedinUrl" target="_blank">
+        🔗 View LinkedIn Profile
+      </a>
+    </div>
+  </div>
+</div>
